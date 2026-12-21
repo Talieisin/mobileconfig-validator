@@ -59,6 +59,10 @@ Documentation = "https://github.com/Talieisin/mobileconfig-validator#readme"
 Repository = "https://github.com/Talieisin/mobileconfig-validator.git"
 Issues = "https://github.com/Talieisin/mobileconfig-validator/issues"
 
+[tool.uv]
+# virtualenv (via dev tooling) caps filelock <4; GHSA-h4mc-mqxc-5vrm is fixed in 4.3.0
+override-dependencies = ["filelock>=4.3.0"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/mobileconfig_validator"]
 
